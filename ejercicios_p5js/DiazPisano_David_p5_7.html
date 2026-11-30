@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Practica 7 - Cara sonriente</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+
+<script>
+function setup() {
+  createCanvas(600, 400);
+  background(225, 240, 255);
+
+  // Variables adaptadas al tamaño del lienzo
+  let centroX = width / 2;
+  let centroY = height / 2;
+  let diametro = height * 0.70;
+  let separacion = diametro * 0.20;
+  let diametroOjo = diametro * 0.085;
+
+  // Cabeza de la cara
+  stroke(40);
+  strokeWeight(diametro * 0.015);
+  fill(255, 220, 60);
+  circle(centroX, centroY, diametro);
+
+  // Ojos de la cara
+  noStroke();
+  fill(25);
+  circle(centroX - separacion, centroY - diametro * 0.125, diametroOjo);
+  circle(centroX + separacion, centroY - diametro * 0.125, diametroOjo);
+
+  // Boca sonriente
+  noFill();
+  stroke(40);
+  strokeWeight(diametro * 0.02);
+  arc(centroX, centroY + diametro * 0.09,
+      diametro * 0.54, diametro * 0.36, 0, PI);
+}
+</script>
+
+</body>
+</html>
