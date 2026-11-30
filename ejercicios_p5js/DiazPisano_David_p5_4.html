@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tarea 3 - Circunferencias y arcos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+function setup() {
+    // Crear el lienzo y poner el fondo blanco
+    createCanvas(400, 400);
+    background(255);
+
+    // Dibujar la cabeza sin relleno
+    noFill();
+    stroke(0);
+    strokeWeight(3);
+    circle(200, 200, 240);
+
+    // Dibujar los ojos negros
+    fill(0);
+    noStroke();
+    circle(155, 170, 18);
+    circle(245, 170, 18);
+
+    // Dibujar las cejas
+    noFill();
+    stroke(0);
+    strokeWeight(3);
+    arc(155, 150, 35, 15, PI, TWO_PI);
+    arc(245, 150, 35, 15, PI, TWO_PI);
+
+    // Dibujar la boca sonriente
+    noFill();
+    stroke(0);
+    strokeWeight(4);
+    arc(200, 220, 110, 70, 0, PI);
+}
+</script>
+</body>
+</html>
