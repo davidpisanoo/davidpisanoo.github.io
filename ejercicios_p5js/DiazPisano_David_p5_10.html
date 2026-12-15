@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 10 - Dos movimientos independientes</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+
+<script>
+// VARIABLES GLOBALES DEL SOL
+let xSol, ySol, vSol, dSol, rSol;
+
+// VARIABLES GLOBALES DE LA LUNA
+let xLuna, yLuna, vLuna, dLuna, rLuna;
+
+// VARIABLES DERIVADAS DEL SUELO
+let suelo, alturaSuelo;
+
+function setup() {
+
+  // 1. INICIALIZACIÓN
+  createCanvas(800, 400);
+
+  // Inicialización del SOL
+  dSol = min(width, height) * 0.15;
+  rSol = dSol / 2;
+  xSol = -rSol;
+  ySol = height * 0.35;
+  vSol = width / 400;
+
+  // Inicialización de la LUNA
+  dLuna = dSol / 2;
+  rLuna = dLuna / 2;
+  xLuna = -rLuna;
+  yLuna = ySol + height * 0.20;
+  vLuna = vSol / 2;
+
+  // Variables del suelo
+  suelo = height * 0.8;
+  alturaSuelo = height - suelo;
+}
+
+function draw() {
+
+  // 2. DIBUJO DE LA ESCENA
+
+  // Fondo azul
+  background(30, 30, 120);
+
+  // Suelo verde
+  noStroke();
+  fill(20, 120, 40);
+  rect(0, suelo, width, alturaSuelo);
+
+  // Dibujo del SOL
+  fill(255, 210, 0);
+  circle(xSol, ySol, dSol);
+
+  // Dibujo de la LUNA
+  fill(230);
+  circle(xLuna, yLuna, dLuna);
+
+  // 3. ACTUALIZACIÓN DE LOS MOVIMIENTOS
+
+  // Movimiento independiente del sol
+  xSol = xSol + vSol;
+
+  // Movimiento independiente de la luna
+  xLuna = xLuna + vLuna;
+}
+
+</script>
+
+</body>
+</html>
+
+
