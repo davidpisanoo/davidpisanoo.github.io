@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 9 - Estado y movimiento</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+
+<script>
+// Variables globales
+let x, y, v, d, r;
+let suelo, alturaSuelo;
+
+function setup() {
+
+  // 1. INICIALIZACIÓN
+  createCanvas(800, 400);
+
+  // Tamaño del sol
+  d = min(width, height) * 0.15;
+  r = d / 2;
+
+  // Posición inicial
+  x = -r;
+  y = height * 0.35;
+
+  // Velocidad del sol
+  v = width / 400;
+
+  // Variables derivadas del suelo
+  suelo = height * 0.8;
+  alturaSuelo = height - suelo;
+}
+
+function draw() {
+
+  // 2. DIBUJO DE LA ESCENA
+
+  // Fondo azul
+  background(30, 30, 120);
+
+  // Suelo verde
+  noStroke();
+  fill(20, 120, 40);
+  rect(0, suelo, width, alturaSuelo);
+
+  // Sol amarillo
+  fill(255, 210, 0);
+  circle(x, y, d);
+
+  // 3. ACTUALIZACIÓN DEL MOVIMIENTO
+  x = x + v;
+
+}
+</script>
+
+</body>
+</html>
