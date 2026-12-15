@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 11 - Objeto compuesto</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+
+<script>
+// VARIABLES GLOBALES
+let xNube, yNube, vNube, S;
+let dLateral, xIzq, xDer;
+let suelo;
+
+// 1. INICIALIZACIÓN
+function setup() {
+  createCanvas(800, 400);
+
+  // Posición, tamaño y velocidad de la nube
+  S = min(width, height) * 0.20;
+  xNube = -S;
+  yNube = height * 0.30;
+  vNube = width / 400;
+
+  // Tamaño derivado de los círculos laterales
+  dLateral = S * 0.70;
+
+  // Altura del suelo
+  suelo = height * 0.80;
+}
+
+function draw() {
+
+  // 2. DIBUJO DEL ESCENARIO
+  background(160, 215, 245);
+
+  // Suelo verde
+  noStroke();
+  fill(70, 165, 90);
+  rect(0, suelo, width, height - suelo);
+
+  // 3. CÁLCULO DE POSICIONES DERIVADAS
+  xIzq = xNube - S * 0.40;
+  xDer = xNube + S * 0.40;
+
+  // 4. DIBUJO DE LA NUBE COMPUESTA
+  fill(255);
+  circle(xIzq, yNube, dLateral);
+  circle(xDer, yNube, dLateral);
+  circle(xNube, yNube, S);
+
+  // 5. ACTUALIZACIÓN DEL MOVIMIENTO
+  xNube = xNube + vNube;
+}
+
+</script>
+
+</body>
+</html>
