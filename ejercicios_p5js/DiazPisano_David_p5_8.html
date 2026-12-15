@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica 8 - Variables y geometría</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+
+<script>
+
+// 1. DECLARACIÓN DE VARIABLES
+let xSol, ySol, dSol;
+let xLuna, yLuna, dLuna;
+
+function setup() {
+
+  // 2. CREACIÓN DEL LIENZO
+  createCanvas(800, 400);
+
+  // 3. INICIALIZACIÓN DE VARIABLES DEL SOL
+  xSol = width * 0.25;
+  ySol = height * 0.35;
+  dSol = height * 0.20;
+
+  // 4. VARIABLES DERIVADAS DE LA LUNA
+  xLuna = width * 0.75;
+  yLuna = ySol;
+  dLuna = dSol / 2;
+
+  // 5. FONDO DEL DIBUJO
+  background(180, 220, 250);
+  noStroke();
+
+  // 6. MONTAÑAS
+  fill(90, 150, 100);
+  triangle(0, 400, 250, 210, 500, 400);
+  triangle(300, 400, 600, 240, 800, 400);
+
+  // 7. SUELO
+  fill(80, 140, 80);
+  rect(0, 350, width, 50);
+
+  // 8. DIBUJO DEL SOL
+  fill(255, 205, 0);
+  circle(xSol, ySol, dSol);
+
+  // 9. DIBUJO DE LA LUNA
+  fill(220, 225, 235);
+  circle(xLuna, yLuna, dLuna);
+
+}
+
+</script>
+
+</body>
+</html>
+
